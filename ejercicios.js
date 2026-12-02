@@ -71,7 +71,7 @@ function fig(id,size,mode){
  const dur='2.6s',anim=(attr,va,vb)=>still?'':`<animate attributeName="${attr}" dur="${dur}" repeatCount="indefinite" values="${va};${vb};${va}" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>`;
  const cur=(va,vb)=>still==='b'?vb:va;
  const path=(ks,st,w,op)=>`<path d="${cur(pa(A,ks),pa(B,ks))}" fill="none" stroke="${st}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}">${anim('d',pa(A,ks),pa(B,ks))}</path>`;
- const G='#39FF14';
+ const G='var(--ac)';
  let o='<line x1="4" y1="91" x2="96" y2="91" stroke="rgba(255,255,255,.28)" stroke-width="1.5" stroke-linecap="round"/>';
  if(f.bench==='ht')o+='<rect x="6" y="68" width="30" height="6" rx="2" fill="#4A4F57"/><path d="M12 74V91M30 74V91" stroke="#4A4F57" stroke-width="3"/>';
  if(f.bench==='bp')o+='<rect x="20" y="68" width="52" height="6" rx="2" fill="#4A4F57"/><path d="M26 74V91M66 74V91" stroke="#4A4F57" stroke-width="3"/>';
