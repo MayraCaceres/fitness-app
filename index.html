@@ -298,7 +298,7 @@ async function guStart(demo){guStop();const x=gx();G.demo=demo;G.stage='load';G.
  render();
  try{if(!demo){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('cam');G.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:G.cam,width:{ideal:640},height:{ideal:480}},audio:false});G.status='Cargando el detector de movimiento… (la primera vez tarda unos segundos)';render();try{await loadPose()}catch(e){throw new Error('model')}}}
  catch(e){guStop();G.stage='err';G.err=e&&e.message==='model'?'No se pudo cargar el detector de movimiento. Revisa tu conexión a internet e inténtalo otra vez.':(e&&(e.name==='NotAllowedError'||e.name==='SecurityError')?'No diste permiso a la cámara. Actívalo en los ajustes del navegador para este sitio.':'No se pudo usar la cámara de este dispositivo.');render();return}
- G.eng=GU.make(G.ex);G.good=0;G.bad=0;G.reps=[];G.issues={};G.msg='Prepárate';G.warn=false;G.t0=performance.now()+3500;G.lastCd=4;G.lastT=-1;G.stage='run';G.last=null;
+ G.eng=GU.make(G.ex);G.good=0;G.bad=0;G.reps=[];G.issues={};G.msg='Prepárate';G.warn=false;G.t0=performance.now()+3500;G.lastCd=4;G.lastT=-1;G.noP=0;G.lastMsg='';G.stage='run';G.last=null;
  try{if(navigator.wakeLock)gLock=await navigator.wakeLock.request('screen')}catch(e){}
  render();say('Prepárate',true);gRaf=requestAnimationFrame(guLoop)}
 function guUi(){const x=gx(),e=G.eng,c=$('gcount');if(!c)return;c.textContent=x[3]==='hold'?Math.floor(e.st.hold)+' s':G.good;const g=$('ggoal');if(g)g.textContent='de '+G.goal+(x[3]==='hold'?' s':'');const m=$('gmsg');m.textContent=G.msg;m.style.background=G.warn?'#FFB454':'var(--ac)';$('gst').textContent=x[3]==='hold'?'Tiempo con buena postura':G.good+' válidas · '+G.bad+' a repetir'}
@@ -311,6 +311,7 @@ function guLoop(){if(G.stage!=='run')return;const now=performance.now(),x=gx();l
  guDraw(lm,w,h);const cd=$('gcd');
  if(now<G.t0){const n=Math.ceil((G.t0-now)/1000);if(cd)cd.textContent=n>3?'':n;if(n<=3&&n<G.lastCd){G.lastCd=n;sfx('tick')}}
  else{if(cd&&cd.textContent){cd.textContent='';sfx('go');say('¡Ya!',true)}
+  if(!lm&&!G.demo){if(!G.noP)G.noP=now;else if(now-G.noP>1500){const m='No te veo: aléjate hasta que se vea tu cuerpo completo';G.msg=m;G.warn=true;G.eng.st.wasGood=undefined;if(G.lastMsg!==m){G.lastMsg=m;say(m)}}}else G.noP=0;
   if(lm){const r=G.eng.step(lm,w,h,now);
    if(!r.ok){G.msg=r.msg;G.warn=true;if(G.lastMsg!==r.msg){G.lastMsg=r.msg;say(r.msg)}}
    else if(x[3]==='rep'){if(!r.ev&&(G.msg==='Prepárate'||G.warn)&&!G.hold){G.msg=r.phase==='down'?'Sube':'Baja controlado';G.warn=false}
