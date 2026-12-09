@@ -19,7 +19,7 @@ Son cuentas de ejemplo escritas en el código: sirven para una demo, no para uso
 - Ejercicios: biblioteca de 13 ejercicios con ficha animada, pasos y consejos.
 - Agenda: reserva de sesiones, presenciales o virtuales (enlace de videollamada).
 - Progreso: racha, sesiones, récords, volumen, historial, series guiadas, evaluación (medidas y fotos) y 10 logros.
-- Alimentación: comidas del día y agua.
+- Alimentación: comidas del día, agua y **foto de comida**: tomas una foto y la app estima las calorías (y proteína, carbohidratos y grasa) con inteligencia artificial. Se puede corregir el total antes de agregarlo, y el entrenador ve lo registrado.
 - Pago de membresía manual: Yape, Plin, transferencia (cuenta y CCI) o efectivo, con comprobante.
 - Chat con el entrenador, notificaciones (campana), avatar o foto de perfil, color de fondo y color de botones personalizables.
 
@@ -33,6 +33,7 @@ Son cuentas de ejemplo escritas en el código: sirven para una demo, no para uso
 - `ejercicios.js`: biblioteca de ejercicios y figuras animadas.
 - `guiado.js`: lógica del entrenamiento guiado (conteo, técnica y simulación).
 - `avatars/`: 16 avatares.
+- `api/calorias.js`: función de Vercel que envía la foto de comida a Claude (Anthropic) y devuelve la estimación. Necesita la variable `ANTHROPIC_API_KEY` en Vercel; sin ella la app muestra un aviso y un ejemplo.
 
 ## Cómo se publica
 
@@ -45,6 +46,7 @@ Son cuentas de ejemplo escritas en el código: sirven para una demo, no para uso
 - Las notificaciones son avisos dentro de la app, no llegan al celular con la app cerrada.
 - No se cobra dentro de la app: el pago es manual y lo confirma el entrenador.
 - El entrenamiento guiado usa MediaPipe, que se descarga de internet la primera vez. El video se procesa en el dispositivo y no se envía ni se graba. Los umbrales de técnica son aproximados y no se probaron con una persona real. Hay un botón de simulación para probar sin cámara.
+- La foto de comida se envía al servicio de Anthropic para analizarla (no se guarda allí para entrenar). En la app solo queda una miniatura en el dispositivo. La estimación es aproximada. Cualquiera con el enlace podría usar la función, así que conviene poner un límite de gasto en la consola de Anthropic.
 - Números de Yape y Plin, banco, cuenta, CCI y enlace de videollamada son de ejemplo.
 
 ## Siguientes pasos sugeridos
