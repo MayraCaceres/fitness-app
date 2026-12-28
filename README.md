@@ -33,8 +33,6 @@ Son cuentas de ejemplo escritas en el código: sirven para una demo, no para uso
 - `ejercicios.js`: biblioteca de ejercicios y figuras animadas.
 - `guiado.js`: lógica del entrenamiento guiado (conteo, técnica y simulación).
 - `avatars/`: 16 avatares.
-- `fitness.apk`: la app para Android, lista para descargar e instalar.
-- `android/`: código de la app para Android, `construir.sh` (genera el APK) y `probar.sh` (lo prueba en un Android virtual).
 
 ## Cómo se publica
 
@@ -43,6 +41,8 @@ Son cuentas de ejemplo escritas en el código: sirven para una demo, no para uso
 
 ## App para Android
 
+- `fitness.apk`: la app para Android, lista para descargar e instalar.
+- `android/`: código de la app para Android, `construir.sh` (genera el APK) y `probar.sh` (lo prueba en un Android virtual).
 - Descarga: `/fitness.apk` en la dirección publicada. Al abrirla, Android pide permitir la instalación desde el navegador.
 - Con internet muestra siempre la última versión publicada en Vercel, así que los cambios de la web no requieren un APK nuevo. Sin internet, o si el sitio publicado pide iniciar sesión en Vercel, usa la copia incluida.
 - Solo hay que generar otro APK si cambia la carpeta `android/`. Se debe firmar con la misma llave, que no está en este repositorio, y con un número `VERSION` mayor.
