@@ -4,7 +4,7 @@ import Anthropic from "@anthropic-ai/sdk";
 
 const MAX_B64 = 1_500_000; // ~1,1 MB de imagen; la app ya la reduce antes de enviarla
 // Mismos valores que config.js. Con ellos, solo quien tiene cuenta puede gastar análisis de fotos.
-const NUBE = { url: "", key: "" };
+const NUBE = { url: "https://jflamwjjqdvzvkvdomoh.supabase.co", key: "sb_publishable_6JZpCUIdj1qN1zI5JCFI2A_RPfDx7fQ" };
 
 async function conCuenta(req) {
   if (!NUBE.url) return true;
