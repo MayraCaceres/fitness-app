@@ -44,7 +44,7 @@ Son cuentas de ejemplo escritas en el código: sirven para una demo, no para uso
 ## App para Android
 
 - Descarga: `/fitness.apk` en la dirección publicada. Al abrirla, Android pide permitir la instalación desde el navegador.
-- Con internet muestra siempre la última versión publicada en Vercel, así que los cambios de la web no requieren un APK nuevo. Sin internet usa la copia incluida.
+- Con internet muestra siempre la última versión publicada en Vercel, así que los cambios de la web no requieren un APK nuevo. Sin internet, o si el sitio publicado pide iniciar sesión en Vercel, usa la copia incluida.
 - Solo hay que generar otro APK si cambia la carpeta `android/`. Se debe firmar con la misma llave, que no está en este repositorio, y con un número `VERSION` mayor.
 - No funciona en iPhone. Ahí se abre la web en Safari y se usa Compartir → Agregar a inicio.
 

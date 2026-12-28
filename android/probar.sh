@@ -17,9 +17,13 @@ abrir() { # nombre, copia esperada
   echo "::notice::$1: ${L#*: }"
   [ -z "$2" ] || echo "$L" | grep -q "copia=$2" || fallo "$1: se esperaba copia=$2"
 }
+SITIO=https://fitness-app-ipon4.vercel.app/
+R=$(curl -s -o /dev/null -m 20 -w '%{http_code} %{redirect_url}' "$SITIO")
+echo "::notice::sitio publicado: ${R%%\?*}"
+case "$R" in 200*) COPIA=false ;; *) COPIA=true; echo "::warning::El sitio no es público: la app usará la copia incluida" ;; esac
 adb install -r fitness.apk || fallo "no se instaló"
-abrir con-internet false
+abrir con-internet $COPIA
 adb shell svc wifi disable; adb shell svc data disable; sleep 6
 abrir sin-internet true
-adb logcat -d | grep -q "FATAL EXCEPTION.*" && adb logcat -d | grep -A3 'FATAL EXCEPTION' | grep -q $APP && fallo "la app falló"
+adb logcat -d | grep -A3 'FATAL EXCEPTION' | grep -q $APP && fallo "la app falló"
 echo "::notice::APK instalado y abierto con y sin internet"

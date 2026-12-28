@@ -149,6 +149,8 @@ public class MainActivity extends Activity {
         @Override
         public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
             if (!r.isForMainFrame() || esNuestra(r.getUrl())) return false;
+            // Si el sitio publicado manda a otra dirección (por ejemplo, al ingreso de Vercel), usamos la copia.
+            if (r.isRedirect() && !r.hasGesture()) { cargarCopia(); return true; }
             // Videollamadas y demás enlaces se abren en su propia app o en el navegador.
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl()).addCategory(Intent.CATEGORY_BROWSABLE));
