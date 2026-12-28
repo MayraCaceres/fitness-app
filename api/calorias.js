@@ -60,11 +60,10 @@ export default async function handler(req, res) {
 
   const client = new Anthropic();
   try {
-    const r = await client.beta.messages.create({
-      model: "claude-opus-5-5",
+    // Haiku 5.5: el modelo más barato (unas 1.400 fotos por dólar).
+    const r = await client.messages.create({
+      model: "claude-haiku-5-5",
       max_tokens: 4000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
       output_config: { effort: "low", format: { type: "json_schema", schema: ESQUEMA } },
       system: INSTRUCCIONES,
       messages: [{
