@@ -64,7 +64,7 @@
     if (/already|user_exists/i.test(m)) return 'Ese correo ya tiene una cuenta. Ingresa con tu contraseña.';
     if (/weak_password|password/i.test(m) && alta) return 'Elige una contraseña más larga, de al menos 8 caracteres.';
     if (/email/i.test(m) && alta) return 'Revisa el correo: parece que no es válido.';
-    if (alta) return 'El código no es válido o ya se usó. Pídele uno nuevo a tu entrenador.';
+    if (alta && /codigo_invalido|Database error/.test(m)) return 'El código no es válido o ya se usó. Pídele uno nuevo a tu entrenador.';
     if (e.st === 400) return 'Correo o contraseña incorrectos.';
     return 'No se pudo completar. Intenta otra vez en un momento.';
   };
