@@ -14,6 +14,7 @@ import android.net.NetworkCapabilities;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.provider.MediaStore;
 import android.speech.tts.TextToSpeech;
 import android.util.Log;
@@ -43,6 +44,9 @@ public class MainActivity extends Activity {
     static final String HOST = "fitness-app-omega-silk.vercel.app";
     static final String INICIO = "https://" + HOST + "/";
 
+    /** Tiempo en segundo plano a partir del cual se vuelve a cargar la web. */
+    private static final long REVISAR_MS = 10 * 60 * 1000;
+
     private static final int PEDIR_CAMARA_WEB = 1;
     private static final int PEDIR_CAMARA_FOTO = 2;
     private static final int ELEGIR_ARCHIVO = 3;
@@ -64,6 +68,7 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private volatile boolean usarCopia;
+    private long salida;
     private PermissionRequest permisoWeb;
     private ValueCallback<Uri[]> archivo;
     private Uri foto;
@@ -98,8 +103,13 @@ public class MainActivity extends Activity {
             }
         });
 
+        cargar();
+    }
+
+    /** Pide la última versión publicada. Los datos y la pestaña abierta se conservan en el teléfono. */
+    private void cargar() {
         usarCopia = !hayInternet();
-        if (estado == null || web.restoreState(estado) == null) web.loadUrl(INICIO);
+        web.loadUrl(INICIO);
     }
 
     private boolean hayInternet() {
@@ -305,15 +315,10 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onSaveInstanceState(Bundle b) {
-        super.onSaveInstanceState(b);
-        web.saveState(b);
-    }
-
-    @Override
     protected void onPause() {
         if (vozLista) voz.stop();
         web.onPause();
+        salida = SystemClock.elapsedRealtime();
         super.onPause();
     }
 
@@ -321,6 +326,8 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        // Si pasó un rato en segundo plano, busca cambios publicados.
+        if (salida > 0 && archivo == null && SystemClock.elapsedRealtime() - salida > REVISAR_MS) cargar();
     }
 
     @Override
