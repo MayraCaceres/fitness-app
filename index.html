@@ -405,7 +405,7 @@ function vLoginN(){const n=S.modo==='crear',f=S.fm||{};
  if(NB.sesion())return `<h1 style="margin-top:28px">FITNESS</h1><div class="card"><div class="t">${NB.sinRed?'Sin conexión a internet':'Cargando tus datos…'}</div>${NB.sinRed?'<div class="m">Entraremos en cuanto vuelva la conexión.</div>':''}</div>`;
  return `<h1 style="margin-top:28px">${n?'Crea tu cuenta':'Bienvenida a FITNESS'}</h1><p class="sub">${n?'Usa el código que te dio tu entrenador':'Ingresa con tu correo y contraseña'}</p>
  <form id="lf">${n?campo('cIv','Código',f.cod,'autocapitalize="characters" autocomplete="off" spellcheck="false"'):''}${campo('uIn','Correo',f.mail,'type="email" inputmode="email" autocapitalize="none" autocomplete="username" spellcheck="false"')}
- <label class="lab" for="pIn">Contraseña</label><input id="pIn" type="password" autocomplete="${n?'new-password':'current-password'}">${n?'<p class="note" style="margin:6px 0 0;text-align:left">Mínimo 8 caracteres.</p>':''}
+ <label class="lab" for="pIn">Contraseña</label><div style="position:relative"><input id="pIn" type="password" autocomplete="${n?'new-password':'current-password'}" style="padding-right:56px">${OJO}</div>${n?'<p class="note" style="margin:6px 0 0;text-align:left">Mínimo 8 caracteres.</p>':''}
  ${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:''}
  <div style="height:16px"></div><button class="btn" type="submit" data-act="loginN">${n?'Crear mi cuenta':'Ingresar'}</button></form><div style="height:10px"></div><button class="btn o" data-act="modo">${n?'Ya tengo cuenta':'Crear mi cuenta'}</button>`}
 async function entrarN(b){const n=S.modo==='crear',mail=($('uIn').value||'').trim().toLowerCase(),p=$('pIn').value,cod=n?$('cIv').value.trim():'';S.fm={mail,cod};
@@ -416,7 +416,7 @@ async function entrarN(b){const n=S.modo==='crear',mail=($('uIn').value||'').tri
  S.err='';S.fm=null;S.modo='';render();await NB.sync();render()}
 function vLogin(){return `<h1 style="margin-top:28px">Bienvenida a FITNESS</h1><p class="sub">Ingresa con tu usuario y contraseña</p>
  <form id="lf" autocomplete="off"><label class="lab" for="uIn">Usuario</label><input id="uIn" autocapitalize="none" autocorrect="off" spellcheck="false">
- <label class="lab" for="pIn">Contraseña</label><div style="position:relative"><input id="pIn" type="password" style="padding-right:56px"><button type="button" id="eye" data-act="eye" aria-label="Mostrar contraseña" aria-pressed="false" style="position:absolute;right:0;top:0;width:52px;height:48px;border:0;background:transparent;color:#D5DAE0;display:flex;align-items:center;justify-content:center"><svg id="eyeI" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+ <label class="lab" for="pIn">Contraseña</label><div style="position:relative"><input id="pIn" type="password" style="padding-right:56px">${OJO}</div>
  ${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:''}
  <div style="height:16px"></div><button class="btn" type="submit" data-act="login">Ingresar</button></form>
  <div class="card" style="margin-top:18px"><div class="lbl" style="margin-top:0">CUENTAS DE DEMOSTRACIÓN</div><div class="m">Cliente: <b>camila</b> / <b>fitness2026</b></div><div class="m" style="margin-top:4px">Entrenador: <b>entrenador</b> / <b>fitness2026</b></div></div>
@@ -446,6 +446,7 @@ function startRest(){rest=60;$('rest').style.display='flex';clearInterval(timer)
 function tick(){$('restTxt').textContent='Descanso '+rest+' s'}
 function stopRest(){clearInterval(timer);$('rest').style.display='none'}
 
+const OJO='<button type="button" id="eye" data-act="eye" aria-label="Mostrar contraseña" aria-pressed="false" style="position:absolute;right:0;top:0;width:52px;height:48px;border:0;background:transparent;color:#D5DAE0;display:flex;align-items:center;justify-content:center"><svg id="eyeI" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,d=b.dataset;
  if(a==='avimg'){S.avatars[S.role].img=d.v;delete S.avatars[S.role].photo;S.pop=true}
  else if(a==='guOpen'){if(!SUBV.includes(S.tab))S.prev=S.tab;S.tab='gu';G.stage='pick'}
