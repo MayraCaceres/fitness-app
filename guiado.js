@@ -25,7 +25,7 @@
   function sm(st, k, v) {
     st.sm = st.sm || {};
     var p = st.sm[k];
-    return (st.sm[k] = (p == null || isNaN(p)) ? v : p * 0.5 + v * 0.5);
+    return (st.sm[k] = (p == null || isNaN(p)) ? v : p * 0.3 + v * 0.7);
   }
   function hipDir(p) {
     var dx = p.a.x - p.s.x;
@@ -38,62 +38,64 @@
 
   /* ---------- Flexiones ---------- */
   function flex() {
-    var st = { phase: 'up', reps: 0, minE: 180, minB: 180, dir: 'sag', tD: 0 };
+    var st = { phase: 'up', reps: 0, minE: 180, minB: 180, dir: 'sag', tD: 0, lv: '' };
     return {
       kind: 'rep', st: st,
       step: function (lm, w, h, t) {
         var p = pick(lm, w, h);
         if (!(p.s && p.e && p.w && p.h && p.a)) return { ok: false, msg: 'Que se vea tu cuerpo completo, de lado' };
         if (!horizontal(p)) return { ok: false, msg: 'Colócate en posición de plancha, de lado a la cámara' };
-        var E = sm(st, 'e', ang(p.s, p.e, p.w)), B = sm(st, 'b', ang(p.s, p.h, p.a)), ev = null;
+        var E = sm(st, 'e', ang(p.s, p.e, p.w)), B = sm(st, 'b', ang(p.s, p.h, p.a)), ev = null, live = null;
         if (st.phase === 'up') {
-          if (E < 135) { st.phase = 'down'; st.minE = E; st.minB = B; st.dir = hipDir(p); st.tD = t; }
+          if (E < 150) { st.phase = 'down'; st.minE = E; st.minB = B; st.dir = hipDir(p); st.tD = t; st.lv = ''; }
         } else {
           if (E < st.minE) st.minE = E;
           if (B < st.minB) { st.minB = B; st.dir = hipDir(p); }
-          if (E >= 155) {
+          if (B < 160 && !st.lv) { st.lv = HIPMSG[hipDir(p)]; live = st.lv; }
+          if (E >= 150) {
             st.phase = 'up';
-            if (t - st.tD >= 500) {
+            if (t - st.tD >= 350) {
               var issues = [];
               if (st.minE > 100) issues.push('Baja más, lleva el pecho al suelo');
-              if (st.minB < 155) issues.push(HIPMSG[st.dir]);
+              if (st.minB < 160) issues.push(HIPMSG[st.dir]);
               st.reps++;
               ev = { n: st.reps, good: !issues.length, issues: issues, minE: Math.round(st.minE), minB: Math.round(st.minB) };
             }
           }
         }
-        return { ok: true, E: E, B: B, phase: st.phase, ev: ev };
+        return { ok: true, E: E, B: B, phase: st.phase, ev: ev, live: live };
       }
     };
   }
 
   /* ---------- Sentadillas ---------- */
   function sent() {
-    var st = { phase: 'up', reps: 0, minK: 180, maxL: 0, tD: 0 };
+    var st = { phase: 'up', reps: 0, minK: 180, maxL: 0, tD: 0, lv: '' };
     return {
       kind: 'rep', st: st,
       step: function (lm, w, h, t) {
         var p = pick(lm, w, h);
         if (!(p.s && p.h && p.k && p.a)) return { ok: false, msg: 'Que se vea tu cuerpo completo, de lado' };
         var K = sm(st, 'k', ang(p.h, p.k, p.a));
-        var L = sm(st, 'l', Math.abs(Math.atan2(p.s.x - p.h.x, p.h.y - p.s.y)) * 180 / Math.PI), ev = null;
+        var L = sm(st, 'l', Math.abs(Math.atan2(p.s.x - p.h.x, p.h.y - p.s.y)) * 180 / Math.PI), ev = null, live = null;
         if (st.phase === 'up') {
-          if (K < 140) { st.phase = 'down'; st.minK = K; st.maxL = L; st.tD = t; }
+          if (K < 155) { st.phase = 'down'; st.minK = K; st.maxL = L; st.tD = t; st.lv = ''; }
         } else {
           if (K < st.minK) st.minK = K;
           if (L > st.maxL) st.maxL = L;
-          if (K >= 165) {
+          if (L > 45 && !st.lv) { st.lv = 'Mantén el pecho erguido'; live = st.lv; }
+          if (K >= 158) {
             st.phase = 'up';
-            if (t - st.tD >= 700) {
+            if (t - st.tD >= 400) {
               var issues = [];
-              if (st.minK > 105) issues.push('Baja más, hasta que el muslo quede paralelo');
-              if (st.maxL > 55) issues.push('Mantén el pecho erguido');
+              if (st.minK > 100) issues.push('Baja más, hasta que el muslo quede paralelo');
+              if (st.maxL > 45) issues.push('Mantén el pecho erguido');
               st.reps++;
               ev = { n: st.reps, good: !issues.length, issues: issues, minE: Math.round(st.minK), minB: Math.round(st.maxL) };
             }
           }
         }
-        return { ok: true, E: K, B: L, phase: st.phase, ev: ev };
+        return { ok: true, E: K, B: L, phase: st.phase, ev: ev, live: live };
       }
     };
   }
@@ -109,7 +111,7 @@
         var p = pick(lm, w, h);
         if (!(p.s && p.h && p.a)) return { ok: false, msg: 'Que se vea tu cuerpo completo, de lado' };
         if (!horizontal(p)) return { ok: false, msg: 'Colócate en posición de plancha, de lado a la cámara' };
-        var B = sm(st, 'b', ang(p.s, p.h, p.a)), good = B >= 160;
+        var B = sm(st, 'b', ang(p.s, p.h, p.a)), good = B >= 163;
         st.total += dt;
         if (good) st.hold += dt;
         var ev = null, tk = Math.floor(st.hold / 10) * 10;
