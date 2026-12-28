@@ -3,6 +3,16 @@
 import Anthropic from "@anthropic-ai/sdk";
 
 const MAX_B64 = 1_500_000; // ~1,1 MB de imagen; la app ya la reduce antes de enviarla
+// Mismos valores que config.js. Con ellos, solo quien tiene cuenta puede gastar análisis de fotos.
+const NUBE = { url: "https://jflamwjjqdvzvkvdomoh.supabase.co", key: "sb_publishable_6JZpCUIdj1qN1zI5JCFI2A_RPfDx7fQ" };
+
+async function conCuenta(req) {
+  if (!NUBE.url) return true;
+  const a = req.headers.authorization || "";
+  if (!a.startsWith("Bearer ")) return false;
+  const r = await fetch(NUBE.url + "/rest/v1/perfiles?select=id&limit=1", { headers: { apikey: NUBE.key, Authorization: a } });
+  return r.ok && (await r.json()).length === 1;
+}
 const TIPOS = ["image/jpeg", "image/png", "image/webp"];
 
 const ESQUEMA = {
@@ -51,6 +61,9 @@ export default async function handler(req, res) {
   if (!process.env.ANTHROPIC_API_KEY) {
     return res.status(503).json({ error: "sin_clave" });
   }
+  try {
+    if (!(await conCuenta(req))) return res.status(401).json({ error: "sin_cuenta" });
+  } catch { return res.status(502).json({ error: "servicio" }); }
   const { imagen, tipo, comentario } = req.body || {};
   if (typeof imagen !== "string" || !imagen || imagen.length > MAX_B64 || !TIPOS.includes(tipo)) {
     return res.status(400).json({ error: "imagen" });
