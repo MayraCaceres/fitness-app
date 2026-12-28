@@ -110,7 +110,7 @@
     S.guLog = d.guLog || []; S.badges = d.badges || [];
     S.nu = { day: nu.day || iso(0), done: nu.done || [], water: nu.water || 0, ex: nu.ex || [], plan: p.comidas || PLAN0(), meta: p.meta || 8 };
     S.ev = { goal: p.objetivo || cli.goal || '', note: p.nota || '', rows: ev.rows || [], photos: ev.photos || [] };
-    S.avatars.c = d.av || { img: 'avatar-02' };
+    S.avatars.c = d.av || {};
   }
   const sy = () => S.sy || (S.sy = { vd: -1, hd: '', hp: '', ha: '' });
   const esC = () => S.auth === 'c', esT = () => S.auth === 't', yo = () => S.clients[S.cur || 0];

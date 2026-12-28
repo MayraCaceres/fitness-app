@@ -20,7 +20,7 @@ if [ ! -f "$JAR" ]; then
 fi
 # Copia de la app para usarla sin internet
 mkdir -p "$T/assets/www" "$T/clases"
-cp -r "$RAIZ"/{index.html,config.js,nube.js,sw.js,ejercicios.js,guiado.js,avatars} "$T/assets/www/"
+cp -r "$RAIZ"/{index.html,config.js,nube.js,sw.js,ejercicios.js,guiado.js} "$T/assets/www/"
 javac -nowarn -Xlint:-options -encoding UTF-8 --release 8 -classpath "$JAR" -d "$T/clases" \
   $(find "$RAIZ/android/src" -name '*.java')
 dalvik-exchange --dex --min-sdk-version=24 --output="$T/classes.dex" "$T/clases"

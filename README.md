@@ -21,7 +21,7 @@ Son cuentas de ejemplo escritas en el código: sirven para una demo, no para uso
 - Progreso: racha, sesiones, récords, volumen, historial, series guiadas, evaluación (medidas y fotos) y 10 logros.
 - Alimentación: comidas del día, agua y **foto de comida**: tomas una foto y la app estima las calorías (y proteína, carbohidratos y grasa) con inteligencia artificial. Se puede corregir el total antes de agregarlo, y el entrenador ve lo registrado.
 - Pago de membresía manual: Yape, Plin, transferencia (cuenta y CCI) o efectivo, con comprobante.
-- Chat con el entrenador, notificaciones (campana), avatar o foto de perfil, color de fondo y color de botones personalizables.
+- Chat con el entrenador, notificaciones (campana), foto de perfil, color de fondo y color de botones personalizables.
 
 **Entrenador**
 - Clientes: detalle, última sesión, esfuerzo y molestias reportadas, evaluación, alimentación, asignar rutina.
@@ -32,7 +32,6 @@ Son cuentas de ejemplo escritas en el código: sirven para una demo, no para uso
 - `index.html`: la app completa (estado, vistas, estilos).
 - `ejercicios.js`: biblioteca de ejercicios y figuras animadas.
 - `guiado.js`: lógica del entrenamiento guiado (conteo, técnica y simulación).
-- `avatars/`: 16 avatares.
 - `api/calorias.js`: función de Vercel que envía la foto de comida a Claude (Anthropic) y devuelve la estimación. Necesita la variable `ANTHROPIC_API_KEY` en Vercel; sin ella la app muestra un aviso y un ejemplo.
 
 ## Cómo se publica
