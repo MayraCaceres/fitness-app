@@ -40,7 +40,7 @@ import java.util.Locale;
  */
 public class MainActivity extends Activity {
     static final String TAG = "FITNESS";
-    static final String HOST = "fitness-app-ipon4.vercel.app";
+    static final String HOST = "fitness-app-omega-silk.vercel.app";
     static final String INICIO = "https://" + HOST + "/";
 
     private static final int PEDIR_CAMARA_WEB = 1;

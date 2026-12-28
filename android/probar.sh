@@ -17,9 +17,11 @@ abrir() { # nombre, copia esperada
   echo "::notice::$1: ${L#*: }"
   [ -z "$2" ] || echo "$L" | grep -q "copia=$2" || fallo "$1: se esperaba copia=$2"
 }
-SITIO=https://fitness-app-ipon4.vercel.app/
+SITIO=https://fitness-app-omega-silk.vercel.app/
 R=$(curl -s -o /dev/null -m 20 -w '%{http_code} %{redirect_url}' "$SITIO")
 echo "::notice::sitio publicado: ${R%%\?*}"
+echo "::notice::es la app FITNESS: $(curl -sL -m 20 "$SITIO" | grep -c '<title>FITNESS')"
+echo "::notice::foto de comida (400 = lista, 503 = falta la clave): $(curl -s -o /dev/null -m 20 -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{}' "${SITIO}api/calorias")"
 case "$R" in 200*) COPIA=false ;; *) COPIA=true; echo "::warning::El sitio no es público: la app usará la copia incluida" ;; esac
 adb install -r fitness.apk || fallo "no se instaló"
 abrir con-internet $COPIA
